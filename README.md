@@ -12,6 +12,8 @@ Craft **one bell** from **four gold ingots and two sticks** in a crafting table.
 
 Place the ingredients manually. The recipe uses the default Survival crafting rules.
 
+![Crafting a bell in Minecraft Java 26.4](docs/CraftBells-crafting-table.png)
+
 ## Downloads
 
 Download from [GitHub Releases](https://github.com/myzticdev/CraftBells/releases) or get development builds from the [Build and validate workflow](https://github.com/myzticdev/CraftBells/actions/workflows/ci.yml).
