@@ -1,0 +1,30 @@
+name: Publish CraftBells v1.0.0
+on:
+  push:
+    branches: ['release/v1.0.0']
+permissions:
+  contents: write
+concurrency:
+  group: craftbells-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 013fc87c6269ad72e7174d39f3003d70044f4a37
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s scripts -p 'test_*.py'
+      - run: python scripts/build.py
+      - run: cd dist && sha256sum -c SHA256SUMS.txt
+      - name: Publish v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 dist/* \
+            --target "$(git rev-parse HEAD)" \
+            --title "CraftBells v1.0.0" \
+            --notes "Craft one bell from four gold ingots and two sticks. Supports Minecraft Java 1.14 through 26.4, with a separate preview ZIP for 26.4 snapshots 1–10. Choose the ZIP for your version, or extract the All-Versions bundle and install one inner ZIP."
